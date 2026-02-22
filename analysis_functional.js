@@ -109,3 +109,16 @@ const getAvgChargeTime = (type) => (arr) => {
   );
   return count === 0 ? null : sum / count;
 };
+
+// e. Return the top 5 safest vehicles from 2025.
+// Chained filter → sort → slice — no intermediate variables needed.
+const getTop5Safest2025 = (arr) =>
+  arr
+    .filter((v) => v.Year === 2025 && v.Safety_Rating !== null)
+    .sort((a, b) => b.Safety_Rating - a.Safety_Rating)
+    .slice(0, 5);
+
+// f. Return the vehicle with the highest Units_Sold_2024.
+// getMaxUnitsSold is the partial application of getMaxByField.
+const getBestSelling2024 = (arr) =>
+  getMaxUnitsSold(arr.filter((v) => v.Units_Sold_2024 !== null));
