@@ -99,3 +99,13 @@ const getLongestRangeModel = (manufacturer) => (arr) =>
   getMaxRangeVehicle(
     filterByManufacturer(manufacturer)(arr).filter((v) => v.Range_km !== null)
   );
+
+// d. Return the average Charge_Time_hr for a given Charging_Type.
+// filterByChargingType (partial) narrows to the type, then
+// getSumByField accumulates sum and count in one reduce pass.
+const getAvgChargeTime = (type) => (arr) => {
+  const { sum, count } = getSumByField('Charge_Time_hr')(
+    filterByChargingType(type)(arr)
+  );
+  return count === 0 ? null : sum / count;
+};
