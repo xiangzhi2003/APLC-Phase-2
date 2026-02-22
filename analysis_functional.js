@@ -92,3 +92,10 @@ const countVehiclesByManufacturer = (input) => (arr) =>
 const getModelsByManufacturer = (manufacturer) => (arr) => [
   ...new Set(filterByManufacturer(manufacturer)(arr).map(getField('Model'))),
 ];
+
+// c. Return the vehicle object with the longest Range_km for a manufacturer.
+// Chain: partial filter → null guard → reduce (max).
+const getLongestRangeModel = (manufacturer) => (arr) =>
+  getMaxRangeVehicle(
+    filterByManufacturer(manufacturer)(arr).filter((v) => v.Range_km !== null)
+  );
