@@ -85,3 +85,10 @@ const countVehiclesByManufacturer = (input) => (arr) =>
       equalsIgnoreCase(v.Manufacturer, input) ||
       equalsIgnoreCase(v.Model, input)
   ).length;
+
+// b. Return unique model names for a given manufacturer.
+// filterByManufacturer (partial) narrows to the right brand,
+// map extracts the Model field, Set removes duplicates.
+const getModelsByManufacturer = (manufacturer) => (arr) => [
+  ...new Set(filterByManufacturer(manufacturer)(arr).map(getField('Model'))),
+];
