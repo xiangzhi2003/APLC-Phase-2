@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Electric Vehicle Analysis – Functional</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f2f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      h1 {
+        text-align: center;
+        margin-top: 40px;
+        margin-bottom: 50px;
+        color: #1f3a93;
+        font-size: 36px;
+      }
+
+      .section {
+        width: 70%;
+        max-width: 700px;
+        background-color: white;
+        padding: 25px 30px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .section h2 {
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #34495e;
+        font-size: 20px;
+      }
+
+      .input-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .input-group label {
+        width: 180px;
+        font-size: 16px;
+        color: #2c3e50;
+      }
+
+      .input-group input {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-right: 10px;
+      }
+
+      .input-group button {
+        padding: 8px 18px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: none;
+        background-color: #1f3a93;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .input-group button:hover {
+        background-color: #3a539b;
+      }
+
+      .input-group select {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-right: 10px;
+        background-color: white;
+      }
+
+      .result {
+        font-size: 16px;
+        color: #2c3e50;
+        background-color: #f9f9f9;
+        padding: 10px 15px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        min-height: 25px;
+      }
+
+      /* Prolog demo section styles */
+      .prolog-block {
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        padding: 15px 20px;
+        border-radius: 5px;
+        overflow-x: auto;
+        white-space: pre;
+        line-height: 1.6;
+        margin-top: 15px;
+      }
+
+      .prolog-comment {
+        color: #6a9955;
+      }
+
+      .section p {
+        color: #555;
+        font-size: 15px;
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Electric Vehicle Analysis – Functional</h1>
+
+    <!-- Question a -->
+    <div class="section">
+      <h2>Total Number of Vehicles Produced by Each Manufacturing Company</h2>
+      <div class="input-group">
+        <label for="manufacturer1">Manufacturer / Model:</label>
+        <input
+          type="text"
+          id="manufacturer1"
+          placeholder="Enter Manufacturer / Model"
+        />
+        <button onclick="displayVehicleCountsByManufacturer()">Search</button>
+      </div>
+      <div id="result1" class="result"></div>
+    </div>
+
+    <!-- Question b -->
+    <div class="section">
+      <h2>List of Models Available from a Specific Manufacturing Company</h2>
+      <div class="input-group">
+        <label for="manufacturer2">Manufacturer:</label>
+        <input
+          type="text"
+          id="manufacturer2"
+          placeholder="Enter Manufacturer"
+        />
+        <button onclick="displayModelsByManufacturer()">Search</button>
+      </div>
+      <div id="result2" class="result"></div>
+    </div>
+
+    <!-- Question c -->
+    <div class="section">
+      <h2>Model with the Longest Driving Range for Each Manufacturer</h2>
+      <div class="input-group">
+        <label for="manufacturer3">Manufacturer:</label>
+        <input
+          type="text"
+          id="manufacturer3"
+          placeholder="Enter Manufacturer"
+        />
+        <button onclick="displayModelWithLongestRange()">Search</button>
+      </div>
+      <div id="result3" class="result"></div>
+    </div>
+
+    <!-- Question d -->
+    <div class="section">
+      <h2>Average Charging Time by Charging Type</h2>
+
+      <div class="input-group">
+        <label for="chargingType">Charging Type:</label>
+
+        <select id="chargingType">
+          <option value="">-- Select Charging Type --</option>
+        </select>
+
+        <button onclick="displayAverageChargingTimeByType()">Search</button>
+      </div>
+      <div id="result4" class="result"></div>
+    </div>
+
+    <!-- Question e -->
+    <div class="section">
+      <h2>Top 5 Safest Vehicles in 2025</h2>
+      <div class="input-group">
+        <button onclick="displayTop5Safest2025Vehicles()">Show</button>
+      </div>
+      <div id="result5" class="result"></div>
+    </div>
+
+    <!-- Question f -->
+    <div class="section">
+      <h2>Best-Selling Electric Vehicle in 2024</h2>
+      <div class="input-group">
+        <button onclick="displayBestSelling2024Vehicle()">Show</button>
+      </div>
+      <div id="result6" class="result"></div>
+    </div>
+
+    <!-- Prolog Demo -->
+    <div class="section">
+      <h2>Prolog Implementation: Longest Range Vehicle by Manufacturer</h2>
+      <p>
+        Operation 3 (finding the model with the longest driving range for a
+        manufacturer) is also implemented in SWI-Prolog in
+        <code>ev_prolog.pl</code>. Prolog uses <strong>logic programming</strong>
+        — vehicle data is expressed as ground facts, and the longest-range rule
+        is a Horn clause that uses <code>findall/3</code> and recursive
+        comparison rather than an iterative loop or a <code>reduce</code> call.
+      </p>
+      <p>
+        To run the queries, open SWI-Prolog, consult the file with
+        <code>?- [ev_prolog].</code>, then execute any of the queries below:
+      </p>
+      <div class="prolog-block"><span class="prolog-comment">% Find the model with the longest range for Mini</span>
+?- longest_range_vehicle('Mini', Model, Range).
+<span class="prolog-comment">% Model = 'Mini Cooper SE', Range = 594.</span>
+
+<span class="prolog-comment">% Find the model with the longest range for BMW</span>
+?- longest_range_vehicle('BMW', Model, Range).
+<span class="prolog-comment">% Model = 'iX3', Range = 600.</span>
+
+<span class="prolog-comment">% Find the model with the longest range for Audi</span>
+?- longest_range_vehicle('Audi', Model, Range).
+<span class="prolog-comment">% Model = 'e-tron GT', Range = 596.</span>
+
+<span class="prolog-comment">% List all Mini vehicles and their ranges</span>
+?- vehicle('Mini', Model, Range).
+<span class="prolog-comment">% Model = 'Mini Cooper SE', Range = 594 ;</span>
+<span class="prolog-comment">% Model = 'Mini Aceman',    Range = 583 ;</span>
+<span class="prolog-comment">% Model = 'Mini Electric',  Range = 573.</span></div>
+    </div>
+
+    <script src="analysis_functional.js"></script>
+  </body>
+</html>
