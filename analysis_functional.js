@@ -53,3 +53,21 @@ const getSumByField = (field) => (arr) =>
         : acc,
     { sum: 0, count: 0 }
   );
+
+// ============================================================
+// PARTIAL APPLICATIONS
+// Supply the first argument to the curried utilities above to
+// create named, reusable functions for common fields.
+// ============================================================
+
+// Fix the field to 'Manufacturer' — partial application of filterByField
+const filterByManufacturer = filterByField('Manufacturer');
+
+// Fix the field to 'Charging_Type' — partial application of filterByField
+const filterByChargingType = filterByField('Charging_Type');
+
+// Fix the field to 'Range_km' — partial application of getMaxByField
+const getMaxRangeVehicle = getMaxByField('Range_km');
+
+// Fix the field to 'Units_Sold_2024' — partial application of getMaxByField
+const getMaxUnitsSold = getMaxByField('Units_Sold_2024');
