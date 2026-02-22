@@ -25,3 +25,31 @@ const equalsIgnoreCase = (s1, s2) =>
 // Curried field accessor: getField('Model')({ Model: 'iX3' }) => 'iX3'
 // Used as a map callback to extract a single field from an object.
 const getField = (field) => (obj) => obj[field];
+
+// Curried 3-level filter: filterByField(field)(value)(array)
+// First two calls return new functions (currying).
+// The third call executes the filter.
+const filterByField = (field) => (value) => (arr) =>
+  arr.filter((obj) => equalsIgnoreCase(obj[field], value));
+
+// Reduce: scan an array and return the object with the highest numeric field.
+// Returns null for an empty array.
+const getMaxByField = (field) => (arr) =>
+  arr.length === 0
+    ? null
+    : arr.reduce(
+        (best, curr) =>
+          curr[field] !== null && curr[field] > best[field] ? curr : best,
+        arr[0]
+      );
+
+// Reduce: accumulate sum and count of non-null numeric fields in one pass.
+// Returns { sum, count } so the caller can compute the average.
+const getSumByField = (field) => (arr) =>
+  arr.reduce(
+    (acc, obj) =>
+      obj[field] !== null
+        ? { sum: acc.sum + obj[field], count: acc.count + 1 }
+        : acc,
+    { sum: 0, count: 0 }
+  );
