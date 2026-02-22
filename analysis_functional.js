@@ -71,3 +71,17 @@ const getMaxRangeVehicle = getMaxByField('Range_km');
 
 // Fix the field to 'Units_Sold_2024' — partial application of getMaxByField
 const getMaxUnitsSold = getMaxByField('Units_Sold_2024');
+
+// ============================================================
+// PURE OPERATION FUNCTIONS
+// ============================================================
+
+// a. Count vehicles matching a manufacturer OR model name.
+// Op a uses an OR condition across two fields, so we write a
+// custom filter rather than forcing filterByManufacturer.
+const countVehiclesByManufacturer = (input) => (arr) =>
+  arr.filter(
+    (v) =>
+      equalsIgnoreCase(v.Manufacturer, input) ||
+      equalsIgnoreCase(v.Model, input)
+  ).length;
